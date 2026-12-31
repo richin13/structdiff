@@ -4,15 +4,15 @@
 
 ## Install
 
-Install with [uv](https://docs.astral.sh/uv/) to make the command available globally. Python 3.12 or later and Git are required.
+Install the `git-structdiff` package with [uv](https://docs.astral.sh/uv/) to make the `structdiff` command available globally. Python 3.12 or later and Git are required.
 
 ```bash
-uv tool install structdiff
+uv tool install git-structdiff
 ```
 
 For an editable install from a local checkout, run `uv tool install --editable .` in the project directory.
 
-To install with pip instead, activate a virtual environment and run `pip install structdiff`. For an editable install in that environment, run `pip install -e .` in the project directory.
+To install with pip instead, activate a virtual environment and run `pip install git-structdiff`. For an editable install in that environment, run `pip install -e .` in the project directory.
 
 ## Usage
 

@@ -3,7 +3,7 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [project]
-name = "structdiff"
+name = "git-structdiff"
 version = "0.1.0"
 description = "Show structural changes in Python files tracked by Git"
 readme = "README.md"
@@ -20,3 +20,6 @@ structdiff = "structdiff.cli:app"
 
 [dependency-groups]
 dev = ["pytest>=8"]
+
+[tool.uv.build-backend]
+module-name = "structdiff"
