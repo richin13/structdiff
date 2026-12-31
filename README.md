@@ -1,46 +1,53 @@
 # structdiff
 
-structdiff shows how Python imports, classes, and functions change in Git. It prints a terminal tree grouped by directory and file.
+`structdiff` shows structural changes in Python files tracked by Git. It reports changes to imports, classes, fields, functions, and methods as a tree.
 
 ## Install
 
-Use Python 3.12 or later and uv. Run this command in the structdiff checkout to install the CLI.
+Install with [uv](https://docs.astral.sh/uv/) to make the command available globally. Python 3.12 or later and Git are required.
 
-```sh
-uv tool install .
+```bash
+uv tool install structdiff
 ```
 
-## Use
+For an editable install from a local checkout, run `uv tool install --editable .` in the project directory.
 
-Run structdiff inside the Git repository you want to compare.
+To install with pip instead, activate a virtual environment and run `pip install structdiff`. For an editable install in that environment, run `pip install -e .` in the project directory.
 
-| Command | Comparison |
-| --- | --- |
-| `structdiff` | Tracked and staged changes against `HEAD` |
-| `structdiff main..HEAD` | Two commits |
-| `structdiff HEAD` | One commit against its first parent |
-| `structdiff --hide-body-only` | Working tree changes with function and method body changes hidden |
+## Usage
 
-Use `--format tree` or `-f tree` to select the default tree format.
+Run `structdiff` inside a Git repository to compare tracked working tree changes, including staged changes, with `HEAD`.
+
+```bash
+structdiff
+structdiff HEAD
+structdiff main..HEAD
+structdiff --hide-body-only
+structdiff --format tree
+```
+
+A single commit is compared with its first parent. A root commit compares with an empty tree. `--hide-body-only` hides changes limited to function or method bodies. The tree format is the only output format in this release.
+
+For example, changing `greet()` to `greet(name)` can produce this output.
 
 ```text
-billing/ (2 files changed: +1 added, ~1 modified)
-├── ~ service.py
-│   └── ~ class BillingService
-│       └── ~ def charge(amount: int) -> Receipt [SIGNATURE]
-└── + webhooks.py [NEW MODULE]
-    ├── imports: stripe
-    └── + def handle_event(event: dict) -> None
+./ (1 file changed: ~1 modified)
+└── ~ example.py
+    └── ~ def greet(name) [SIGNATURE]
 ```
 
-## Scope
+## Limitations
 
-structdiff reads `.py` files. It reports top-level imports and definitions, class methods, and annotated class fields. It skips untracked files, unannotated assignments, and definitions inside functions or control flow blocks.
+- Only Python files are parsed.
+- Untracked files are omitted. Stage a new file to include it.
+- Working tree symlinks are skipped.
+- The output describes structural changes and does not replace a line diff.
 
-## Develop
+## Development
 
-Run the test suite from the checkout.
+Install [uv](https://docs.astral.sh/uv/) and run the tests from the project directory.
 
-```sh
+```bash
+uv sync
 uv run pytest
 ```

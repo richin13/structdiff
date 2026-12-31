@@ -6,6 +6,7 @@ build-backend = "uv_build"
 name = "structdiff"
 version = "0.1.0"
 description = "Show structural changes in Python files tracked by Git"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "rich>=13",
